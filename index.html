@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09070c" />
+  <title>Dossier confidentiel — 6 mois</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="scanlines"></div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- ==========================================================
+       ACCÈS / HERO
+       ========================================================== -->
+  <main>
+    <section class="screen hero" id="hero">
+      <div class="top-secret-line reveal">
+        <span class="red-dot"></span>
+        DOSSIER CLASSIFIÉ — NIVEAU LOVE-6
+      </div>
+
+      <div class="hero-card glass reveal">
+        <div class="stamp">TOP SECRET</div>
+
+        <div class="folder-icon">
+          <span>♥</span>
+        </div>
+
+        <p class="small-label">DOSSIER N° 10.02.2026</p>
+        <h1>6 mois.</h1>
+
+        <p class="hero-subtitle">
+          Rapport confidentiel concernant une relation présentant
+          un niveau d'attachement anormalement élevé.
+        </p>
+
+        <div class="clearance-display" id="clearanceDisplay">
+          <div>
+            <span class="clearance-label">ACCRÉDITATION ACTUELLE</span>
+            <strong id="clearanceText">INCONNUE</strong>
+          </div>
+          <span class="clearance-status denied" id="clearanceStatus">NON AUTORISÉ</span>
+        </div>
+
+        <button class="primary-btn" id="accessBtn">
+          <span>🔒</span>
+          Accéder au dossier
+        </button>
+
+        <p class="tiny">
+          Toute tentative d'accès non autorisée sera évidemment ignorée parce que ce site n'a aucun vrai système de sécurité.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CONTENU DU DOSSIER
+         caché tant que l'accréditation n'est pas obtenue
+         ========================================================== -->
+    <div id="classifiedContent" class="classified-content locked-content">
+
+      <!-- STATS -->
+      <section class="section" id="stats">
+        <div class="section-heading reveal">
+          <span>01</span>
+          <div>
+            <p class="kicker">DOCUMENT A — DONNÉES INTERNES</p>
+            <h2>Statistiques officielles</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card reveal">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-value" data-count="6">0</div>
+            <p>mois ensemble</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon">🗓️</div>
+            <div class="stat-value" data-count="182">0</div>
+            <p>jours à me supporter</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon">💬</div>
+            <div class="stat-value text-value">Beaucoup trop</div>
+            <p>de messages envoyés</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-value text-value">Classifié</div>
+            <p>QI moyen du couple</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon">😤</div>
+            <div class="stat-value text-value">Quelques-unes</div>
+            <p>embrouilles inutiles</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon">🥰</div>
+            <div class="stat-value text-value">Critique</div>
+            <p>niveau d'attachement</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="section" id="gallery">
+        <div class="section-heading reveal">
+          <span>02</span>
+          <div>
+            <p class="kicker">DOCUMENT B — ARCHIVES VISUELLES</p>
+            <h2>Preuves photographiques</h2>
+          </div>
+        </div>
+
+        <div class="gallery-loader glass reveal" id="galleryLoader">
+          <div class="loader-top">
+            <span>Recherche des photos de couple...</span>
+            <span id="loadPercent">0%</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <p class="loader-note">
+            Analyse des archives, captures, dossiers suspects et preuves compromettantes.
+          </p>
+        </div>
+
+        <div class="error-card glass hidden" id="galleryError">
+          <div class="error-code">ERREUR 404</div>
+          <h3>PHOTO DE COUPLE INTROUVABLE</h3>
+          <p>Six mois ensemble et même les services secrets n'ont rien trouvé. C'est chaud.</p>
+        </div>
+
+        <div class="photo-grid">
+          <div class="fake-photo-card reveal">
+            <div class="photo-frame">
+              <img
+                src="photo-elle.jpg"
+                alt="Photo d'elle"
+                onerror="this.style.display='none'; this.parentElement.classList.add('missing-photo');"
+              >
+              <div class="photo-placeholder">
+                <span>📸</span>
+                <strong>Photo du sujet principal</strong>
+                <small>Ajoute <code>photo-elle.jpg</code> dans le dossier.</small>
+              </div>
+            </div>
+            <p class="caption">Pièce à conviction n°1 : beaucoup trop belle mais olala quelle beauté indescriptible wowow mama magnifique 👀co.</p>
+          </div>
+
+          <div class="fake-photo-card reveal">
+            <div class="photo-frame">
+              <img
+                src="montage-nous.png"
+                alt="Montage de nous deux"
+                onerror="this.style.display='none'; this.parentElement.classList.add('missing-photo');"
+              >
+              <div class="photo-placeholder">
+                <span>🖼️</span>
+                <strong>Reconstitution officielle du couple</strong>
+                <small>Ajoute <code>montage-nous.jpg</code> dans le dossier.</small>
+              </div>
+            </div>
+            <p class="caption">Notre meilleure photo ensemble (tas vue mes talents de monteur 👀).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RAPPORT -->
+      <section class="section" id="report">
+        <div class="section-heading reveal">
+          <span>03</span>
+          <div>
+            <p class="kicker">DOCUMENT C — CONCLUSION DE L'ENQUÊTE</p>
+            <h2>Rapport de compatibilité</h2>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <article class="report-card glass reveal">
+            <span class="report-tag">ANALYSE</span>
+            <h3>État actuel du dossier</h3>
+            <p>
+              Malgré plusieurs mois d'observation, aucun signe sérieux de lassitude n'a été détecté.
+              Le sujet semble même de plus en plus attaché.
+            </p>
+          </article>
+
+          <article class="report-card glass reveal">
+            <span class="report-tag">NIVEAU DE RISQUE</span>
+            <h3>Danger : élevé</h3>
+            <p>
+              Risque important de continuer à s'aimer, de raconter beaucoup trop de betises
+              et de devoir supporter l'autre encore très longtemps.
+            </p>
+          </article>
+
+          <article class="report-card glass reveal">
+            <span class="report-tag">RECOMMANDATION</span>
+            <h3>Poursuivre l'expérience</h3>
+            <p>
+              Le comité recommande officiellement de renouveler la relation pour une durée
+              indéterminée, sous réserve d'acceptation des deux sujets.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- REVIEW / RENEW -->
+      <section class="section" id="review">
+        <div class="section-heading reveal">
+          <span>04</span>
+          <div>
+            <p class="kicker">DOCUMENT D — DÉCISION ADMINISTRATIVE</p>
+            <h2>Renouvellement du contrat</h2>
+          </div>
+        </div>
+
+        <div class="review-card glass reveal">
+          <div class="stars">★★★★★</div>
+          <h3>Évaluation interne : 5/5</h3>
+
+          <div class="review-grid">
+            <div>
+              <p class="review-label">POINTS POSITIFS</p>
+              <p>
+                Belle, drôle, adorable, attachante et capable de supporter mes supers blagues. Possède un super esprit très légèrement mal placé mais très drole donc ça reste positif évidemment 👀
+              </p>
+            </div>
+
+            <div>
+              <p class="review-label">ANOMALIE IDENTIFIÉE</p>
+              <p>
+                Beaucoup trop <strong>intelligente, jolie et j'en passe 👀</strong>.
+                L'enquête se poursuit.
+              </p>
+            </div>
+          </div>
+
+          <div class="renew-box">
+            <p>Autoriser la poursuite de l'opération « nous deux » ?</p>
+
+            <div class="renew-actions" id="renewActions">
+              <button class="yes-btn" id="yesBtn">AUTORISER ❤️</button>
+              <button class="no-btn" id="noBtn">NON</button>
+            </div>
+
+            <p class="renew-result hidden" id="renewResult">
+              ✅ Autorisation accordée jusqu'au <strong>10 février 2027</strong>.<br>
+              <small>Renouvellement automatique activé. Réclamation impossible.</small>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL LETTER -->
+      <section class="section final-section hidden-final" id="final">
+        <div class="final-card reveal">
+          <p class="kicker">DOCUMENT FINAL — POUR TES YEUX UNIQUEMENT</p>
+          <h2>Bon. Là je suis sérieux. ❤️</h2>
+
+          <div class="letter">
+            <p>
+              Bon mon coeur, après toutes les betises de ce dossier, je voulais quand même
+              te dire un vrai truc.
+            </p>
+
+            <p>
+              Ça fait déjà 6 mois qu'on est ensemble et je suis vraiment heureux de t'avoir
+              dans ma vie.
+            </p>
+
+            <p>
+              En 6 mois, t'es devenue la personne avec qui j'ai envie de parler de tout et de rien,
+              de raconter mes journées, de rigoler pour des trucs complètement débiles et de partager
+              les bons comme les moins bons moments.
+            </p>
+
+            <p>
+              J'aime le fait que notre relation nous ressemble. On peut raconter absolument n'importe
+              quoi pendant des heures et avoir une vraie discussion juste après. On a nos délires,
+              nos habitudes et plein de trucs qui n'ont probablement aucun sens pour les autres.
+            </p>
+
+            <p>
+              Je sais pas exactement tout ce qui nous attend pour les prochains mois, mais je sais
+              que j'ai envie de continuer avec toi, de faire plein d'autres souvenirs et, accessoirement,
+              de réussir un jour à avoir de vraies photos ensemble parce que là le dossier est vide.
+            </p>
+
+            <p>
+              Bref, merci pour ces 6 mois, merci de me supporter et merci d'être toi.
+            </p>
+
+            <p class="letter-end">
+              Joyeux 6 mois ma chérie.<br>
+              <strong>Je t'aime ❤️</strong>
+            </p>
+          </div>
+
+          <div class="date-signature">10.02.2026 — 10.08.2026</div>
+
+          <button class="last-btn" id="lastBtn">
+            Fermer le dossier
+          </button>
+
+          <div class="final-surprise hidden" id="finalSurprise">
+            <div class="big-heart">♥</div>
+            <h3>Dossier archivé.</h3>
+            <p>Motif : relation beaucoup trop importante pour être supprimée.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================
+       MODAL : ACCÈS REFUSÉ
+       ========================================================== -->
+  <div class="modal hidden" id="deniedModal">
+    <div class="modal-backdrop" data-close-denied></div>
+
+    <div class="modal-box denied-box">
+      <button class="modal-close" data-close-denied>×</button>
+
+      <div class="warning-symbol">!</div>
+      <p class="terminal-label">SYSTÈME DE SÉCURITÉ — LOVE_OS v6.0</p>
+      <h2 class="modal-title">ACCÈS REFUSÉ</h2>
+
+      <div class="system-message">
+        <p><span>&gt;</span> Identification de l'utilisateur...</p>
+        <p><span>&gt;</span> Carte d'accréditation détectée : <strong>AUCUNE</strong></p>
+        <p class="danger-line"><span>&gt;</span> Autorisation LOVE-6 requise.</p>
+      </div>
+
+      <p class="denied-copy">
+        Désolé. Ce dossier contient des informations beaucoup trop sensibles,
+        gênantes et potentiellement romantiques.
+      </p>
+
+      <button class="secondary-btn" data-close-denied>
+        Compris...
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       CONTACT CACHÉ DANS LE COIN DE LA PAGE
+       ========================================================== -->
+  <button class="corner-hacker hidden" id="hackerCard" aria-label="Contact mystérieux">
+    <span class="corner-speech">Psst...</span>
+
+    <span class="corner-hacker-image">
+      <img
+        src="hacker.png"
+        alt="Contact mystérieux"
+        onerror="this.style.display='none'; this.parentElement.classList.add('missing-corner-hacker');"
+      >
+      <span class="corner-hacker-placeholder">?</span>
+    </span>
+
+    <span class="corner-hacker-status">
+      <span class="corner-online-dot"></span>
+      <span>Utilisateur_404</span>
+    </span>
+  </button>
+
+  <!-- ==========================================================
+       MODAL : MINI ESCAPE GAME / HACKER
+       ========================================================== -->
+  <div class="modal hidden" id="hackModal">
+    <div class="modal-backdrop"></div>
+
+    <div class="modal-box hack-box">
+      <div class="hack-header">
+        <div>
+          <p class="terminal-label">CANAL PRIVÉ // UTILISATEUR_404</p>
+          <h2>Fabrication d'accréditation</h2>
+        </div>
+
+        <div class="hack-status">
+          <span id="hackStepLabel">ÉTAPE 1/4</span>
+        </div>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <span></span><span></span><span></span>
+          <p>illegal-but-not-really.exe</p>
+        </div>
+
+        <!-- ÉTAPE 1 -->
+        <div class="hack-step active" data-step="1">
+          <div class="chat-line hacker">
+            <span class="avatar">404</span>
+            <div>
+              <strong>Utilisateur_404</strong>
+              <p>
+                Ok écoute moi bien. Pour te fabriquer l'accréditation, faut d'abord
+                prouver que t'es bien la bonne personne.
+              </p>
+            </div>
+          </div>
+
+          <div class="mission-card">
+            <span class="mission-number">TEST 01</span>
+            <h3>Vérification d'identité</h3>
+            <p>Quelle est la date officielle du début de notre relation ?</p>
+
+            <div class="answer-row">
+              <input
+                id="answer1"
+                type="text"
+                autocomplete="off"
+                placeholder="Ex : 06/07/1967"
+              >
+              <button class="hack-btn" data-check="1">VÉRIFIER</button>
+            </div>
+
+            <p class="feedback" id="feedback1"></p>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 2 -->
+        <div class="hack-step" data-step="2">
+          <div class="chat-line hacker">
+            <span class="avatar">404</span>
+            <div>
+              <strong>Utilisateur_404</strong>
+              <p>
+                Pas mal. J'ai récupéré un premier fragment du code :
+                <b class="code-fragment">1 _ _ _</b>
+              </p>
+            </div>
+          </div>
+
+          <div class="mission-card">
+            <span class="mission-number">TEST 02</span>
+            <h3>Question hautement stratégique</h3>
+            <p id="question2Text">Quel surnom je t'appelle le plus souvent ?</p>
+
+            <div class="answer-row">
+              <input
+                id="answer2"
+                type="text"
+                autocomplete="off"
+                placeholder="Ta réponse..."
+              >
+              <button class="hack-btn" data-check="2">ENVOYER</button>
+            </div>
+
+            <p class="feedback" id="feedback2"></p>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3 -->
+        <div class="hack-step" data-step="3">
+          <div class="chat-line hacker">
+            <span class="avatar">404</span>
+            <div>
+              <strong>Utilisateur_404</strong>
+              <p>
+                Très bien. Deuxième fragment intercepté :
+                <b class="code-fragment">1 0 _ _</b>
+              </p>
+            </div>
+          </div>
+
+          <div class="mission-card">
+            <span class="mission-number">TEST 03</span>
+            <h3>Détecteur de mensonge</h3>
+            <p>Qui est objectivement le plus chiant dans le couple ?</p>
+
+            <div class="choice-grid">
+              <button class="choice-btn" data-choice="toi">Emmagnifique</button>
+              <button class="choice-btn" data-choice="moi">Ton incroyable et super musclé copain</button>
+              <button class="choice-btn" data-choice="egalite">Égalité parfaite</button>
+              <button class="choice-btn troll-choice" data-choice="impossible">Question impossible</button>
+            </div>
+
+            <p class="feedback" id="feedback3"></p>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 4 -->
+        <div class="hack-step" data-step="4">
+          <div class="chat-line hacker">
+            <span class="avatar">404</span>
+            <div>
+              <strong>Utilisateur_404</strong>
+              <p>
+                Bon. J'ai presque tout. Les fragments donnent
+                <b class="code-fragment">1 0 0 2</b>.
+                Surtout ne réfléchis pas à pourquoi ce code ressemble à une date.
+              </p>
+            </div>
+          </div>
+
+          <div class="mission-card final-mission">
+            <span class="mission-number">DERNIÈRE ÉTAPE</span>
+            <h3>Entrer le code d'autorisation</h3>
+            <p>
+              Quatre chiffres. Aucun espace. Si tu rates, je nie t'avoir déjà parlé.
+            </p>
+
+            <div class="pin-inputs" id="pinInputs">
+              <input maxlength="1" inputmode="numeric">
+              <input maxlength="1" inputmode="numeric">
+              <input maxlength="1" inputmode="numeric">
+              <input maxlength="1" inputmode="numeric">
+            </div>
+
+            <button class="hack-btn wide" id="validatePin">
+              GÉNÉRER L'ACCRÉDITATION
+            </button>
+
+            <p class="feedback" id="feedback4"></p>
+          </div>
+        </div>
+
+        <!-- SUCCÈS -->
+        <div class="hack-step success-step" data-step="5">
+          <div class="success-seal">✓</div>
+
+          <p class="terminal-label">OPÉRATION TERMINÉE</p>
+          <h2>ACCRÉDITATION LOVE-6 CRÉÉE</h2>
+
+          <div class="fake-id-card">
+            <div class="id-top">
+              <span>AGENCE DES AFFAIRES BEAUCOUP TROP ROMANTIQUES</span>
+              <span>♥</span>
+            </div>
+
+            <div class="id-body">
+              <div class="id-photo">
+                <img
+                  src="emme.jpg"
+                  alt="Emmagnifique"
+                  onerror="this.style.display='none'; this.parentElement.classList.add('missing-id-photo');"
+                >
+                <span class="id-photo-placeholder">♥</span>
+              </div>
+
+              <div>
+                <small>TITULAIRE</small>
+                <strong>EMMAGNIFIQUE ❤️</strong>
+
+                <small>NIVEAU D'ACCÈS</small>
+                <strong>LOVE-6 / ILLIMITÉ</strong>
+
+                <small>STATUT</small>
+                <strong>BEAUCOUP TROP IMPORTANTE</strong>
+              </div>
+            </div>
+
+            <div class="id-code">AUTH-1002-LOVE6-VALID</div>
+          </div>
+
+          <div class="chat-line hacker final-chat">
+            <span class="avatar">404</span>
+            <div>
+              <strong>Utilisateur_404</strong>
+              <p>
+                Voilà. T'as rien vu, j'ai rien fait. Retourne cliquer sur
+                « Accéder au dossier » comme si de rien n'était.
+              </p>
+            </div>
+          </div>
+
+          <button class="hack-btn wide" id="finishHack">
+            RETOUR AU DOSSIER
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast">Bien essayé 😭</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
